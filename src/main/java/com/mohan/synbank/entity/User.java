@@ -27,7 +27,7 @@ public class User {
 
     @Column(nullable = false, length = 20)
     @Builder.Default
-    private String role = "USER";  // USER or ADMIN
+    private String role = "USER";
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;

@@ -10,21 +10,25 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
-
 @Entity
-@Table(name = "transactions")
+@Table(name = "transactions", indexes = {
+        @Index(name = "idx_txn_from_created", columnList = "from_account_id, created_at"),
+        @Index(name = "idx_txn_to_created", columnList = "to_account_id, created_at")
+})
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+
+
 public class Transaction {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    // Nullable because a deposit has no source, a withdrawal has no destination.
+
     @Column(name = "from_account_id")
     private UUID fromAccountId;
 
@@ -35,11 +39,11 @@ public class Transaction {
     private BigDecimal amount;
 
     @Column(name = "type", nullable = false, length = 20)
-    private String type;   // TRANSFER, DEPOSIT, WITHDRAWAL
+    private String type;
 
     @Column(name = "status", nullable = false, length = 20)
     @Builder.Default
-    private String status = "COMPLETED";   // COMPLETED, FAILED, REVERSED
+    private String status = "COMPLETED";
 
     @Column(name = "remarks")
     private String remarks;

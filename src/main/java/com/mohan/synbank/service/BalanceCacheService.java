@@ -23,7 +23,7 @@ public class BalanceCacheService {
         return "balance:" + accountId;
     }
 
-    // Returns the cached balance, or null on a miss.
+
     public BigDecimal getCachedLedgerBalance(UUID accountId) {
         String value = redisTemplate.opsForValue().get(key(accountId));
         return value == null ? null : new BigDecimal(value);
